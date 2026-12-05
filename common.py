@@ -66,10 +66,10 @@ div[role="dialog"] h2, div[role="dialog"] p {color:#fff;}
 CARD_CSS = """<meta charset="utf-8">
 <style>
 #card{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%) scale(.8);opacity:0;pointer-events:none;
- transition:all .6s cubic-bezier(.3,1.5,.5,1);width:min(90%,520px);background:#fff8ec;color:#3b0a14;border:4px solid #ffd66b;
+ transition:all .6s cubic-bezier(.3,1.5,.5,1);width:min(90%,480px);background:#fff8ec;color:#3b0a14;border:4px solid #ffd66b;
  border-radius:20px;padding:14px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.7);font-family:system-ui,sans-serif;z-index:9}
 #card.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
-#card .pic{position:relative;background:#fff;border-radius:12px;height:340px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#card .pic{position:relative;background:#fff;border-radius:12px;height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #card img{width:100%;height:100%;object-fit:contain}
 #card .bk{height:92%;position:relative;transform:perspective(900px) rotateY(-14deg);border-radius:2px 5px 5px 2px;
  box-shadow:5px 0 0 #f4f0e4,7px 0 0 #cfc9b6,16px 14px 26px rgba(0,0,0,.45)}
@@ -127,14 +127,14 @@ def _card(g):
     tag = f'<img src="{uri}">' if uri else ""
     img = (f'<div class="bk">{tag}</div>' if g.get("book") else tag) if uri else f'<div class="big">{g["emoji"]}</div>'
     badge = f'<div class="badge">{g["badge"]}</div>' if g.get("badge") else ""
-    w, ph = g.get("w", 520), g.get("pic", 340)
+    w, ph = g.get("w", 480), g.get("pic", 300)
     return f'<div id="card" style="width:min(92%,{w}px)"><div class="pic" style="height:{ph}px">{img}{badge}</div><h2>{g["title"]}</h2><p>{g["text"]}</p></div>'
 
 
 @st.dialog("🎁 Je cadeau", width="large")
 def show_gift(g):
     st.markdown(f"**{g['instruction']}**")
-    components.html(CARD_CSS + g["widget"].replace("__CARD__", _card(g)), height=g.get("h", 640))
+    components.html(CARD_CSS + g["widget"].replace("__CARD__", _card(g)), height=g.get("h", 520))
     if st.button("← Terug naar de cadeaus", key="dlg_back"):
         st.rerun()
 
