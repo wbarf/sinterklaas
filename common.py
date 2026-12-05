@@ -54,6 +54,19 @@ div[class*="st-key-open_"] .stButton > button p {font-size:3.4rem !important; ma
 div[class*="st-key-to_end"] .stButton > button {width:100% !important; height:96px !important; border-radius:20px !important; animation:puls 1.4s ease-in-out infinite;}
 div[class*="st-key-to_end"] .stButton > button p {font-size:1.9rem !important;}
 @keyframes puls {50%{transform:scale(1.04)}}
+/* cadeaubon + NEE */
+.bon{display:flex;align-items:stretch;background:#fff8ec;color:#3b0a14;border:4px dashed #e0a526;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.5);overflow:hidden;margin:6px 0}
+.bon .l{background:#e0a526;font-size:3.2rem;display:grid;place-items:center;padding:0 18px}
+.bon .m{flex:1;padding:16px 18px;text-align:center}
+.bon .m b{display:block;font-size:2rem;letter-spacing:3px;font-family:Georgia,serif}
+.bon .m span{display:block;font-size:1.05rem}
+.bon .m small{display:block;margin-top:6px;color:#7a4a50}
+.bon.shake{animation:shk2 .7s}
+.nee{font-size:clamp(2.4rem,10vw,5rem);font-weight:900;color:#ff5252;text-align:center;line-height:1.05;margin:26px 0 6px;
+ text-shadow:0 5px 0 #7a0f1f,0 12px 28px rgba(0,0,0,.6);animation:slam .55s cubic-bezier(.2,2,.4,1) .25s both}
+@keyframes slam{from{transform:scale(4) rotate(-12deg);opacity:0}}
+div[class*="st-key-claim"] .stButton > button {height:80px !important; animation:puls 1.4s ease-in-out infinite;}
+div[class*="st-key-claim"] .stButton > button p {font-size:1.9rem !important;}
 /* popup donker */
 div[role="dialog"] {background:linear-gradient(#3a0a14,#2b0610) !important;}
 div[role="dialog"] h2, div[role="dialog"] p {color:#fff;}
