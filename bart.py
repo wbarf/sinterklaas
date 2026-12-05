@@ -1,8 +1,42 @@
 import widgets as W
 from common import person_page
 
-POEM = """Hier komt het gedicht voor Bart.
-(Het gedicht komt later.)"""
+POEM = """Lieve Bart,
+
+Dit jaar had de Sint een flinke reis voor de boeg,
+Helemaal naar de andere kant van de wereld: dat is ver genoeg!
+Eerst woonde je in Amerika, met plezier en met veel zin,
+Maar sinds de zomer woon je in Sydney, met Fennemijn: een nieuw begin.
+
+Bij Accenture help je als Managing Director bedrijven vooruit,
+Met AI en transformatie haal je het beste eruit.
+
+Je Jeep in Amerika had meer upgrades dan je kon tellen,
+En over het kamperen kun je mooie verhalen vertellen.
+
+Ook in Australië wacht er een avontuur,
+In de stad, aan de kust, en in de natuur.
+Of je nu op pad gaat of 's nachts het huis uit moet,
+Door een vals brandalarm, dan zijn twee zaklampen goed.
+
+Volgende week verhuis je, in dezelfde flat, naar een groter balkon,
+Zodat Toby straks ook kan genieten van de zon.
+Want Toby komt eraan, met zijn kwispelende staart,
+Voor hem is een groter balkon zeker wat waard.
+
+In Amerika was je gazon altijd perfect en fijn,
+Op je balkon mag het straks ook een beetje groen zijn.
+
+Over vibe coding praat je graag, dat is geen geheim,
+Dus Sint kocht een boek erover, dat past precies in dit rijm.
+
+De kentekens in Australië zijn niet zo mooi als thuis,
+Dus Sint knutselde er zelf een, voor in je nieuwe huis.
+
+Voor nu: geniet van de zon en van alles wat je ziet,
+Veel plezier met je cadeaus, en de groeten van Piet!
+
+Liefs, Sint en Piet"""
 
 GIFTS = [
     dict(key="flash", emoji="🔦", widget=W.FLASH, image="images/zaklampen.jpg", badge="2×",
@@ -21,4 +55,4 @@ GIFTS = [
 
 
 def render():
-    person_page("bart", "Hoi Bart! 🎅", POEM, GIFTS)
+    person_page("bart", "Een gedicht van de Sint 🎅", POEM, GIFTS)
