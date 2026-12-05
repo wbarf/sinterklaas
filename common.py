@@ -42,11 +42,15 @@ div[class*="_c2"] .stButton > button {animation:shk2 .7s;}
 @keyframes shk {20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
 @keyframes shk2 {10%{transform:rotate(-12deg) scale(1.04)}30%{transform:rotate(12deg) scale(1.04)}50%{transform:rotate(-9deg)}70%{transform:rotate(9deg)}90%{transform:rotate(-4deg)}}
 /* geopende dozen */
-div[class*="st-key-open_"] .stButton > button {width:190px !important; height:130px !important; margin-top:36px; border:0 !important; position:relative; overflow:visible !important;
+div[class*="st-key-open_"] .stButton > button {isolation:isolate; width:190px !important; height:130px !important; margin-top:52px; border:0 !important; position:relative; overflow:visible !important;
   border-radius:4px 4px 12px 12px !important; background:linear-gradient(#3a050c 0 22%,#b3202c 22%) !important; box-shadow:0 12px 24px rgba(0,0,0,.55) !important;}
-div[class*="st-key-open_"] .stButton > button::before {content:""; position:absolute; left:-28px; top:-46px; width:104px; height:30px; border-radius:5px;
-  background:linear-gradient(90deg,#ff5a66 42%,#ffd66b 42% 58%,#ff5a66 58%); transform:rotate(-24deg); box-shadow:0 4px 8px rgba(0,0,0,.4);}
+div[class*="st-key-open_"] .stButton > button::before {content:""; position:absolute; z-index:-1; left:-4px; top:-26px; width:calc(100% + 8px); height:30px; border-radius:6px;
+  background:linear-gradient(90deg,#e8404e 44%,#ffd66b 44% 56%,#e8404e 56%); transform-origin:left bottom; transform:rotate(-10deg); box-shadow:0 4px 10px rgba(0,0,0,.45);}
 div[class*="st-key-open_"] .stButton > button p {font-size:3.4rem !important; margin:-46px 0 0 !important;}
+/* grote eindknop */
+div[class*="st-key-to_end"] .stButton > button {width:100% !important; height:96px !important; border-radius:20px !important; animation:puls 1.4s ease-in-out infinite;}
+div[class*="st-key-to_end"] .stButton > button p {font-size:1.9rem !important;}
+@keyframes puls {50%{transform:scale(1.04)}}
 /* popup donker */
 div[role="dialog"] {background:linear-gradient(#3a0a14,#2b0610) !important;}
 div[role="dialog"] h2, div[role="dialog"] p {color:#fff;}
