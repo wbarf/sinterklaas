@@ -14,13 +14,13 @@ GIFTS = [
          title="2 mini-zaklampen", text="Twee zaklampjes, want je weet nooit wanneer het donker wordt. Ze stonden op je verlanglijstje."),
     dict(key="grass", emoji="🌱", widget=W.GRASS, image="images/gras.jpg", badge="6×",
          instruction="Strijk met je muis (of vinger) over de grond om het gras te laten groeien.",
-         title="Kunstgras voor een mini-tuin", text="Zes stukjes gras (15 × 15 cm) in drie hoogtes, voor als je je tuin in Amerika mist."),
-    dict(key="book", emoji="📘", widget=W.AGENTS, image="images/boek.jpg", h=500,
+         title="Een stukje tuin", text="Voor als je je gazon mist. Zes stukjes gras om je eigen mini-tuin mee te bouwen."),
+    dict(key="book", emoji="📘", widget=W.AGENTS, image="images/boek.jpg", h=540,
          instruction="Even geduld: onze AI-agents zoeken een cadeautje voor je.",
-         title="Vibe Code Income Machine", text="Het boek van John Zucker over vibe coding. Handig voor je AI-implementatie bij Accenture."),
-    dict(key="plate", emoji="🚙", widget=W.PLATE, image="images/kenteken.jpg", last=True,
-         instruction="Dit cadeau is zelfgemaakt. Kijk goed…",
-         title="Je eigen kenteken: BDG", text="Zelf gemaakt, als vervanging voor de mooie Amerikaanse nummerborden."),
+         title="Vibe Code Income Machine", text="Veel leesplezier, Bart!"),
+    dict(key="plate", emoji="🚙", widget=W.PLATE, image="images/kenteken.jpg", last=True, h=560, pic=320, w=520,
+         instruction="Dit cadeau hebben we zelf gemaakt.",
+         title="Je eigen kenteken: BDG", text="Helemaal zelf gemaakt, als vervanging voor de mooie Amerikaanse nummerborden."),
 ]
 
 

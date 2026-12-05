@@ -1,4 +1,5 @@
 import base64
+import glob
 import os
 import random
 
@@ -21,27 +22,34 @@ header, footer, #MainMenu {visibility:hidden;}
 div.stButton > button {background:linear-gradient(#ffe38f,#f0b429); border:0; border-radius:999px;
        padding:.7rem 1.6rem; box-shadow:0 5px 0 #b8801a, 0 10px 22px rgba(0,0,0,.4);}
 div.stButton > button p {color:#3b0a14 !important; font-weight:700; font-size:1.2rem;}
-/* ingepakte pakjes */
-[class*="st-key-wrap_"] button, [class*="st-key-lock_"] button {height:150px; border-radius:14px; box-shadow:0 10px 24px rgba(0,0,0,.5);
-  background:linear-gradient(90deg,transparent 43%,var(--r,#ffd66b) 43% 57%,transparent 57%),
-             linear-gradient(0deg,transparent 43%,var(--r,#ffd66b) 43% 57%,transparent 57%),
-             linear-gradient(135deg,var(--c1,#e63946),var(--c2,#a4161a));}
-[class*="st-key-wrap_"] button p, [class*="st-key-lock_"] button p {font-size:2.4rem !important;}
-[class*="st-key-wrap_flash"] button {--c1:#e63946;--c2:#a4161a;}
-[class*="st-key-wrap_grass"] button {--c1:#2ec4b6;--c2:#16756c;}
-[class*="st-key-wrap_book"] button {--c1:#5b8def;--c2:#2a4ba0;}
-[class*="st-key-wrap_plate"] button {--c1:#ff9f1c;--c2:#c46a00;}
-[class*="st-key-lock_"] button {--c1:#8a8a8a;--c2:#4d4d4d;--r:#b9b9b9; opacity:.7;}
-[class*="_c1"] button {animation:shk .5s;}
-[class*="_c2"] button {animation:shk2 .7s;}
+/* pakjes */
+div[class*="st-key-wrap_"] .stButton, div[class*="st-key-lock_"] .stButton, div[class*="st-key-open_"] .stButton {display:flex; justify-content:center;}
+div[class*="st-key-wrap_"] .stButton > button, div[class*="st-key-lock_"] .stButton > button {
+  width:190px !important; height:150px !important; border:0 !important; padding:0 !important; border-radius:12px !important;
+  background:linear-gradient(90deg,transparent 42%,var(--r,#ffd66b) 42% 58%,transparent 58%),
+             linear-gradient(0deg,transparent 42%,var(--r,#ffd66b) 42% 58%,transparent 58%),
+             linear-gradient(135deg,var(--c1,#e63946),var(--c2,#a4161a)) !important;
+  box-shadow:0 12px 24px rgba(0,0,0,.55), inset 0 -10px 0 rgba(0,0,0,.22) !important;}
+div[class*="st-key-wrap_"] .stButton > button:hover {transform:translateY(-4px) rotate(-1.5deg);}
+div[class*="st-key-wrap_"] .stButton > button p, div[class*="st-key-lock_"] .stButton > button p {font-size:2.6rem !important; margin:0 !important;}
+div[class*="st-key-wrap_flash"] .stButton > button {--c1:#e63946;--c2:#a4161a;}
+div[class*="st-key-wrap_grass"] .stButton > button {--c1:#2ec4b6;--c2:#16756c;}
+div[class*="st-key-wrap_book"] .stButton > button {--c1:#5b8def;--c2:#2a4ba0;}
+div[class*="st-key-wrap_plate"] .stButton > button {--c1:#ff9f1c;--c2:#c46a00;}
+div[class*="st-key-lock_"] .stButton > button {--c1:#8a8a8a;--c2:#4d4d4d;--r:#b9b9b9; opacity:.75;}
+div[class*="_c1"] .stButton > button {animation:shk .5s;}
+div[class*="_c2"] .stButton > button {animation:shk2 .7s;}
 @keyframes shk {20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
 @keyframes shk2 {10%{transform:rotate(-12deg) scale(1.04)}30%{transform:rotate(12deg) scale(1.04)}50%{transform:rotate(-9deg)}70%{transform:rotate(9deg)}90%{transform:rotate(-4deg)}}
 /* geopende dozen */
-[class*="st-key-open_"] button {height:150px; margin-top:26px; border-radius:6px 6px 14px 14px; position:relative; overflow:visible;
-  background:linear-gradient(#2a0408 0 24%,#a4161a 24%); box-shadow:0 10px 24px rgba(0,0,0,.5);}
-[class*="st-key-open_"] button::before {content:""; position:absolute; left:-3%; top:-30px; width:56%; height:26px; border-radius:6px;
-  background:#ff5a66; transform:rotate(-16deg); transform-origin:left bottom;}
-[class*="st-key-open_"] button p {font-size:3rem !important; margin-top:-40px;}
+div[class*="st-key-open_"] .stButton > button {width:190px !important; height:130px !important; margin-top:36px; border:0 !important; position:relative; overflow:visible !important;
+  border-radius:4px 4px 12px 12px !important; background:linear-gradient(#3a050c 0 22%,#b3202c 22%) !important; box-shadow:0 12px 24px rgba(0,0,0,.55) !important;}
+div[class*="st-key-open_"] .stButton > button::before {content:""; position:absolute; left:-28px; top:-46px; width:104px; height:30px; border-radius:5px;
+  background:linear-gradient(90deg,#ff5a66 42%,#ffd66b 42% 58%,#ff5a66 58%); transform:rotate(-24deg); box-shadow:0 4px 8px rgba(0,0,0,.4);}
+div[class*="st-key-open_"] .stButton > button p {font-size:3.4rem !important; margin:-46px 0 0 !important;}
+/* popup donker */
+div[role="dialog"] {background:linear-gradient(#3a0a14,#2b0610) !important;}
+div[role="dialog"] h2, div[role="dialog"] p {color:#fff;}
 /* strooigoed */
 .fall {position:fixed; top:-40px; z-index:0; pointer-events:none; opacity:.85; animation:fall linear infinite;}
 @keyframes fall {to {transform:translateY(112vh) rotate(360deg);}}
@@ -54,8 +62,8 @@ CARD_CSS = """
  transition:all .6s cubic-bezier(.3,1.5,.5,1);width:min(88%,430px);background:#fff8ec;color:#3b0a14;border:4px solid #ffd66b;
  border-radius:20px;padding:14px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.7);font-family:system-ui,sans-serif;z-index:9}
 #card.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
-#card .pic{position:relative;background:#fff;border-radius:12px;height:200px;display:grid;place-items:center;overflow:hidden}
-#card img{max-width:100%;max-height:200px;object-fit:contain}
+#card .pic{position:relative;background:#fff;border-radius:12px;height:260px;display:grid;place-items:center;overflow:hidden}
+#card img{max-width:100%;max-height:100%;object-fit:contain}
 #card .big{font-size:5rem}
 #card .badge{position:absolute;right:8px;top:8px;background:#e63946;color:#fff;font-weight:800;border-radius:999px;padding:4px 12px}
 #card h2{margin:10px 0 4px;font-size:22px}
@@ -86,19 +94,29 @@ def go(page, **state):
 
 
 def _data_uri(rel):
-    path = os.path.join(BASE, rel or "")
-    if not rel or not os.path.exists(path):
+    if not rel:
         return None
-    mime = "image/png" if path.lower().endswith(".png") else "image/jpeg"
-    with open(path, "rb") as f:
-        return f"data:{mime};base64," + base64.b64encode(f.read()).decode()
+    name = os.path.basename(rel)
+    cands = [os.path.join(BASE, rel), os.path.join(BASE, name)] + glob.glob(os.path.join(BASE, "**", name), recursive=True)
+    for path in cands:
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
+    try:
+        from photos_data import PHOTOS
+        if name in PHOTOS:
+            return "data:image/jpeg;base64," + PHOTOS[name]
+    except ImportError:
+        pass
+    return None
 
 
 def _card(g):
     uri = _data_uri(g.get("image"))
     img = f'<img src="{uri}">' if uri else f'<div class="big">{g["emoji"]}</div>'
     badge = f'<div class="badge">{g["badge"]}</div>' if g.get("badge") else ""
-    return f'<div id="card"><div class="pic">{img}{badge}</div><h2>{g["title"]}</h2><p>{g["text"]}</p></div>'
+    w, ph = g.get("w", 430), g.get("pic", 260)
+    return f'<div id="card" style="width:min(92%,{w}px)"><div class="pic" style="height:{ph}px">{img}{badge}</div><h2>{g["title"]}</h2><p>{g["text"]}</p></div>'
 
 
 @st.dialog("🎁 Je cadeau", width="large")

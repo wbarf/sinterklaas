@@ -2,25 +2,28 @@
 
 FLASH = r"""
 <style>
-html,body{margin:0;height:100%;background:#05060a;font-family:system-ui,sans-serif;overflow:hidden}
-#s{position:relative;width:100%;height:100%;touch-action:none;cursor:none}
+html,body{margin:0;height:100%;background:#232842;overflow:hidden;font-family:system-ui,sans-serif}
+#s{position:relative;width:100%;height:100%;touch-action:none;cursor:none;
+ background:radial-gradient(circle at 20% 30%,#2e3556,transparent 40%),radial-gradient(circle at 80% 70%,#2e3556,transparent 40%),#232842}
 .e{position:absolute;font-size:34px}
-#o{position:absolute;inset:0;background:radial-gradient(circle 100px at var(--x,-300px) var(--y,-300px),transparent 0,transparent 50%,rgba(5,6,10,.985) 100%);transition:opacity .8s}
-#h{position:absolute;bottom:12px;width:100%;text-align:center;color:#6b7390;font-size:14px;transition:opacity .6s}
+#o{position:absolute;inset:0;background:radial-gradient(circle 115px at var(--x,-400px) var(--y,-400px),transparent 0,transparent 45%,rgba(3,4,8,1) 100%);transition:opacity .8s}
+#cur{position:absolute;width:24px;height:24px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 18px 8px rgba(255,240,170,.85),inset 0 0 8px rgba(255,240,170,.8);
+ transform:translate(-50%,-50%);pointer-events:none;display:none;transition:opacity .6s}
+#h{position:absolute;bottom:12px;width:100%;text-align:center;color:#9aa3c7;font-size:14px;transition:opacity .6s}
 </style>
 <div id="s">
   <div class="e" style="left:50%;top:12%">🦘</div><div class="e" style="left:6%;bottom:16%">🐨</div><div class="e" style="right:6%;top:50%">⭐</div>
   <div class="e" id="it">🔦</div>
-  <div id="o"></div><div id="h">Beweeg door het donker…</div>
+  <div id="o"></div><div id="cur"></div><div id="h">Beweeg door het donker…</div>
 </div>
 __CARD__
 <script>
-const s=document.getElementById('s'),o=document.getElementById('o'),h=document.getElementById('h'),it=document.getElementById('it');
+const s=document.getElementById('s'),o=document.getElementById('o'),h=document.getElementById('h'),it=document.getElementById('it'),cur=document.getElementById('cur');
 const tx=Math.random()<.5?.1+Math.random()*.15:.75+Math.random()*.15, ty=.15+Math.random()*.6;
 it.style.left=(tx*100)+'%';it.style.top=(ty*100)+'%';let found=false;
 function mv(e){const r=s.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
- o.style.setProperty('--x',px+'px');o.style.setProperty('--y',py+'px');h.style.opacity=0;
- if(!found&&Math.hypot(px-tx*r.width,py-ty*r.height)<45){found=true;o.style.opacity=0;setTimeout(reveal,500)}}
+ o.style.setProperty('--x',px+'px');o.style.setProperty('--y',py+'px');cur.style.display='block';cur.style.left=px+'px';cur.style.top=py+'px';h.style.opacity=0;
+ if(!found&&Math.hypot(px-tx*r.width,py-ty*r.height)<55){found=true;o.style.opacity=0;cur.style.opacity=0;setTimeout(reveal,500)}}
 s.addEventListener('pointermove',mv);s.addEventListener('pointerdown',mv);
 </script>
 """
@@ -79,26 +82,7 @@ async function agent(name,cls,lines){add('['+name+'] gestart',cls);await sleep(3
 """
 
 PLATE = r"""
-<style>
-html,body{margin:0;height:100%;background:#1b1b24;font-family:Georgia,serif;overflow:hidden}
-body{display:flex;align-items:center;justify-content:center}
-.p{position:relative;width:min(88vw,460px);aspect-ratio:2/1;border-radius:16px;border:6px solid #cfc79a;background:linear-gradient(#f6bf78,#e8833a 55%,#6b3f33);
- box-shadow:0 20px 50px rgba(0,0,0,.6);overflow:hidden;text-align:center;color:#2f3b32;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3% 0 2%;box-sizing:border-box}
-.top{font-size:clamp(26px,8vw,44px);font-weight:900;letter-spacing:2px;line-height:1}
-.nsw{font-size:clamp(9px,2.4vw,12px);letter-spacing:2px;font-family:system-ui;font-weight:700}
-.row{display:flex;gap:2%}
-.L{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(60px,22vw,110px);line-height:1;opacity:0;transform:translateY(-200px);animation:drop .7s cubic-bezier(.3,1.5,.5,1) forwards}
-.L:nth-child(1){animation-delay:.5s}.L:nth-child(2){animation-delay:1.1s}.L:nth-child(3){animation-delay:1.7s}
-@keyframes drop{to{opacity:1;transform:none}}
-.bot{font-size:clamp(10px,3vw,16px);font-weight:800;letter-spacing:2px;font-family:system-ui}
-.tag{position:absolute;top:8%;background:#e7dfae;font:800 clamp(11px,3vw,15px)/1 system-ui;padding:4px 7px;border-radius:3px}.l{left:4%}.r{right:4%}
-.shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);transform:translateX(-120%);animation:sh 1.2s 2.4s forwards}
-@keyframes sh{to{transform:translateX(120%)}}
-</style>
-<div class="p"><div class="tag l">DEC</div><div class="tag r">26</div>
- <div><div class="top">SYDNEY</div><div class="nsw">NEW SOUTH WALES</div></div>
- <div class="row"><span class="L">B</span><span class="L">D</span><span class="L">G</span></div>
- <div class="bot">THE HARBOUR CITY</div><div class="shine"></div></div>
+<style>html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 40%,#4a3560,#101018);overflow:hidden}</style>
 __CARD__
-<script>setTimeout(reveal,3700)</script>
+<script>setTimeout(reveal,400)</script>
 """
