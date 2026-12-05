@@ -1,11 +1,24 @@
-import streamlit as st
+import widgets as W
+from common import person_page
 
-from common import go
+POEM = """Hier komt het gedicht voor Fennemijn.
+(Het gedicht komt later.)"""
 
-# TODO: zelfde opzet als bart.py (gedicht + cadeaus via common.hub)
+GIFTS = [
+    dict(key="labels", emoji="🏷️", widget=W.LABELS, image="images/labels.jpg", badge="12×",
+         instruction="Tik op de labels om ze los te maken.",
+         title="Cadeaulabels van Nijntje", text="Twaalf labels met Nijntje en Boris, voor al je volgende cadeautjes."),
+    dict(key="stickers", emoji="🐈‍⬛", widget=W.STICKERS, image="images/stickers.jpg", badge="2×",
+         instruction="Tik op het vel om stickers te plakken.",
+         title="Stickers van Siepie", text="Twee vellen met Siepie, de kat van Fiep Westendorp."),
+    dict(key="puzzle", emoji="🧩", widget=W.PUZZLE, image="images/puzzelboek.jpg", book=True, h=660,
+         instruction="Los de puzzel op: klik de letters in de goede volgorde.",
+         title="Het wonderlijke Efteling Puzzelboek", text="Vol sprookjesachtige beeldpuzzels en quizzen."),
+    dict(key="made", emoji="🌳", widget=W.PLATE, image="images/knutselwerk.jpg", last=True, h=680, pic=380, w=580,
+         instruction="Dit cadeau is zelfgemaakt.",
+         title="Zelfgemaakt", text="Helemaal zelf ingekleurd en uitgeknipt."),
+]
 
 
 def render():
-    st.markdown('<div class="title">Hoi Fennemijn! 🎅</div>', unsafe_allow_html=True)
-    st.markdown('<div class="sub">Jouw cadeaus komen eraan…</div>', unsafe_allow_html=True)
-    st.button("← Terug", key="fen_back", on_click=go, args=("intro",), kwargs={"intro_step": "pick"})
+    person_page("fennemijn", "Hoi Fennemijn! 🎅", POEM, GIFTS)

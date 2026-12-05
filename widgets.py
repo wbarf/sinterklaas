@@ -86,3 +86,73 @@ PLATE = r"""
 __CARD__
 <script>setTimeout(reveal,400)</script>
 """
+
+
+LABELS = r"""
+<style>
+html,body{margin:0;height:100%;background:linear-gradient(#fbe0ea,#eab5cc);overflow:hidden;font-family:system-ui,sans-serif}
+#str{position:absolute;left:2%;right:2%;top:70px;height:5px;background:#8a5a44;border-radius:3px;box-shadow:0 3px 6px rgba(0,0,0,.25)}
+.t{position:absolute;top:73px;width:70px;height:92px;margin-left:-35px;transform-origin:50% 0;cursor:pointer;animation:sw 2.6s ease-in-out infinite;text-align:center;user-select:none}
+.t:before{content:"";position:absolute;left:50%;top:0;width:2px;height:16px;background:#8a5a44}
+.t b{position:absolute;left:5px;right:5px;top:14px;height:70px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font-size:38px;font-weight:400;box-shadow:0 6px 12px rgba(0,0,0,.3)}
+.bear b{background:#a0673f}.rab b{background:#f5f5f8}
+@keyframes sw{50%{transform:rotate(7deg)}}
+.fall{animation:dr .9s ease-in forwards !important}
+@keyframes dr{to{transform:translateY(520px) rotate(90deg);opacity:0}}
+#h{position:absolute;bottom:14px;width:100%;text-align:center;color:#7a3050;font-size:15px}
+</style>
+<div id="str"></div><div id="h">Tik op de labels om ze los te maken (<span id="n">0</span>/8)</div>
+__CARD__
+<script>
+const N=8;let gone=0;
+for(let i=0;i<N;i++){const t=document.createElement('div');t.className='t '+(i%2?'rab':'bear');t.style.left=(9+i*11.7)+'%';t.style.animationDelay=(-Math.random()*2.5)+'s';
+ t.innerHTML='<b>'+(i%2?'🐰':'🐻')+'</b>';
+ t.addEventListener('pointerdown',()=>{if(t.classList.contains('fall'))return;t.classList.add('fall');document.getElementById('n').textContent=++gone;if(gone==N)setTimeout(reveal,900)});
+ document.body.appendChild(t)}
+</script>
+"""
+
+STICKERS = r"""
+<style>
+html,body{margin:0;height:100%;background:#cdb894;overflow:hidden;font-family:system-ui,sans-serif}
+#sh{position:absolute;left:14%;right:14%;top:12px;bottom:12px;background:#f3c3de;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.4);cursor:pointer;touch-action:manipulation}
+.st{position:absolute;transform:translate(-50%,-50%) rotate(var(--r)) scale(1);animation:pop .35s cubic-bezier(.3,1.8,.5,1);pointer-events:none;
+ filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+@keyframes pop{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(0)}}
+#h{position:absolute;top:22px;width:100%;text-align:center;color:#8a3a68;font-size:15px;pointer-events:none}
+</style>
+<div id="sh"></div><div id="h">Tik op het vel om stickers te plakken (<span id="n">0</span>/12)</div>
+__CARD__
+<script>
+const sh=document.getElementById('sh'),N=12;let n=0;
+sh.addEventListener('pointerdown',e=>{if(n>=N)return;const r=sh.getBoundingClientRect();const d=document.createElement('div');d.className='st';
+ d.textContent='🐈‍⬛';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';d.style.fontSize=(40+Math.random()*30)+'px';d.style.setProperty('--r',(Math.random()*60-30)+'deg');
+ sh.appendChild(d);document.getElementById('n').textContent=++n;if(n==N)setTimeout(reveal,800)});
+</script>
+"""
+
+PUZZLE = r"""
+<style>
+html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 20%,#1f5a3a,#0b2216);overflow:hidden;font-family:Georgia,serif;color:#fff;text-align:center}
+#in{padding-top:34px}
+#sl{display:flex;gap:8px;justify-content:center;margin:22px 8px}
+.s{width:clamp(30px,9vw,52px);height:clamp(40px,11vw,62px);border-bottom:4px solid #ffd66b;font-size:clamp(24px,7vw,40px);color:#ffd66b;display:grid;place-items:center}
+#tl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 12px}
+.k{width:clamp(38px,10vw,56px);height:clamp(38px,10vw,56px);border-radius:12px;background:#fff8ec;color:#3b0a14;font:800 clamp(20px,6vw,30px) Georgia,serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 0 #b8801a;user-select:none}
+.k.bad{animation:sk .4s;background:#ff8a8a}.k.used{visibility:hidden}
+@keyframes sk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#msg{height:24px;color:#ffd66b}
+</style>
+<div id="in"><div>🧩 Welk sprookjesachtig woord is dit?</div><div id="sl"></div><div id="msg"></div><div id="tl"></div></div>
+__CARD__
+<script>
+const W='EFTELING';let pos=0;const sl=document.getElementById('sl'),tl=document.getElementById('tl'),msg=document.getElementById('msg');
+for(const c of W){const d=document.createElement('div');d.className='s';sl.appendChild(d)}
+let L=[...W];do{L.sort(()=>Math.random()-.5)}while(L.join('')==W);
+L.forEach(c=>{const k=document.createElement('div');k.className='k';k.textContent=c;
+ k.addEventListener('pointerdown',()=>{if(k.classList.contains('used'))return;
+  if(c==W[pos]){sl.children[pos].textContent=c;k.classList.add('used');pos++;msg.textContent='';if(pos==W.length){msg.textContent='✨ Sprookjesachtig!';setTimeout(reveal,1000)}}
+  else{k.classList.remove('bad');void k.offsetWidth;k.classList.add('bad');msg.textContent='Nog niet helemaal…'}});
+ tl.appendChild(k)});
+</script>
+"""

@@ -23,4 +23,4 @@ def render():
         st.markdown('<div class="sub">Kies je naam.</div>', unsafe_allow_html=True)
         c1, c2 = st.columns(2)
         c1.button("Bart", key="pick_bart", use_container_width=True, on_click=go, args=("bart",), kwargs={"bart_stage": "poem"})
-        c2.button("Fennemijn", key="pick_fen", use_container_width=True, on_click=go, args=("fennemijn",))
+        c2.button("Fennemijn", key="pick_fen", use_container_width=True, on_click=go, args=("fennemijn",), kwargs={"fennemijn_stage": "poem"})
