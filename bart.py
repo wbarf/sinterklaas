@@ -6,7 +6,7 @@ POEM = """Lieve Bart,
 Dit jaar had de Sint een flinke reis voor de boeg,
 Helemaal naar de andere kant van de wereld: dat is ver genoeg!
 Eerst woonde je in Amerika, met plezier en met veel zin,
-Maar sinds de zomer woon je in Sydney, met Fennemijn: een nieuw begin.
+Maar sinds de zomer woon je in Sydney met Fennemijn: een nieuw begin.
 
 Bij Accenture help je als Managing Director bedrijven vooruit,
 Met AI en transformatie haal je het beste eruit.
