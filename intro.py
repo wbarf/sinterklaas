@@ -11,14 +11,15 @@ VIDEO = os.path.join(BASE, "sint.mp4")  # filmpje van Sinterklaas, naast app.py
 POSTNL = [
     (1, "Het verzendlabel, besteld op 6 november."),
     (2, "26 november: 'je zending is de grens over'. Daarna niets meer."),
-    (3, "PostNL heeft de case gesloten. Wij niet."),
-    (4, "Het hoofdkantoor van PostNL. Gesloten."),
+    (3, "PostNL heeft de case gesloten. Wij hebben geklaagd en gezeurd, maar nog zonder gehoor."),
+    (4, "Het hoofdkantoor van PostNL heeft een beoordeling van 1,7 uit 1.030 reviews. Ook nog gesloten."),
 ]
 
 DOSSIER = (
-    '<div class="dos"><div class="stamp">OPEN</div><div class="dh">🗂️ DOSSIER: HET VERDWENEN PAKKET</div>'
+    '<div class="dos"><div class="stamp">OPEN</div><div class="dh">🗂️ DOSSIER: HET VERTRAAGDE PAKKET</div>'
     '<div class="dl"><b>Bestemming:</b> Sydney, Australië</div>'
-    '<div class="dl"><b>Laatst gezien:</b> 10 november, "klaar voor verzending naar land van bestemming"</div>'
+    '<div class="dl"><b>Laatst gezien:</b> 26 november, "je zending is de grens over"</div>'
+    '<div class="dl"><b>Verwachting:</b> komt er vast nog wel, maar is vertraagd</div>'
     '<div class="dl"><b>Verdachte:</b> PostNL</div>'
     '<div class="dl"><b>Status:</b> OPEN <small>(volgens PostNL: gesloten)</small></div></div>'
 )

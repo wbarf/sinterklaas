@@ -18,7 +18,9 @@ header, footer, #MainMenu {visibility:hidden;}
 .sub {text-align:center; font-size:1.15rem; margin-bottom:1rem; color:#fff;}
 .hint {text-align:center; font-size:.9rem; color:#f3d9b1; margin:6px 0 14px;}
 .poem {background:#fff8ec; color:#3b0a14; border:4px solid #ffd66b; border-radius:22px; padding:28px 24px;
-       font-family:Georgia,serif; font-size:1.35rem; line-height:1.7; text-align:center; box-shadow:0 12px 40px rgba(0,0,0,.5);}
+       font-family:Georgia,serif; font-size:clamp(1.05rem,3.4vw,1.25rem); line-height:1.7; text-align:center; box-shadow:0 12px 40px rgba(0,0,0,.5);}
+.poem p {margin:0 0 1.1em; color:#3b0a14;}
+.poem p:last-child {margin-bottom:0; font-style:italic;}
 div.stButton > button {background:linear-gradient(#ffe38f,#f0b429); border:0; border-radius:999px;
        padding:.7rem 1.6rem; box-shadow:0 5px 0 #b8801a, 0 10px 22px rgba(0,0,0,.4);}
 div.stButton > button p {color:#3b0a14 !important; font-weight:700; font-size:1.2rem;}
@@ -203,7 +205,8 @@ def person_page(who, title, poem, gifts):
     ss.setdefault(sk, "poem")
     if ss[sk] == "poem":
         st.markdown(f'<div class="title">{title}</div>', unsafe_allow_html=True)
-        st.markdown(f'<div class="poem">{poem.replace(chr(10), "<br>")}</div>', unsafe_allow_html=True)
+        body = "".join(f"<p>{b.replace(chr(10), '<br>')}</p>" for b in poem.strip().split("\n\n"))
+        st.markdown(f'<div class="poem">{body}</div>', unsafe_allow_html=True)
         st.write("")
         st.button("Naar de cadeaus", key=f"{who}_to_gifts", on_click=lambda: ss.update({sk: "gifts"}))
         st.button("← Terug", key=f"{who}_poem_back", on_click=go, args=("intro",), kwargs={"intro_step": "pick"})
