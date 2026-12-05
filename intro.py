@@ -9,11 +9,19 @@ VIDEO = os.path.join(BASE, "sint.mp4")  # filmpje van Sinterklaas, naast app.py
 
 # post_nl_1..4 in de map "postnl" (de extensie maakt niet uit)
 POSTNL = [
-    (1, "6 november: verzendlabel besteld"),
-    (2, "26 november: je zending is de grens over…"),
-    (3, "Case gesloten, maar het pakket stond al sinds 10 november stil"),
-    (4, "Het hoofdkantoor van PostNL: gesloten"),
+    (1, "Het verzendlabel, besteld op 6 november."),
+    (2, "26 november: 'je zending is de grens over'. Daarna niets meer."),
+    (3, "PostNL heeft de case gesloten. Wij niet."),
+    (4, "Het hoofdkantoor van PostNL. Gesloten."),
 ]
+
+DOSSIER = (
+    '<div class="dos"><div class="stamp">OPEN</div><div class="dh">🗂️ DOSSIER: HET VERDWENEN PAKKET</div>'
+    '<div class="dl"><b>Bestemming:</b> Sydney, Australië</div>'
+    '<div class="dl"><b>Laatst gezien:</b> 10 november, "klaar voor verzending naar land van bestemming"</div>'
+    '<div class="dl"><b>Verdachte:</b> PostNL</div>'
+    '<div class="dl"><b>Status:</b> OPEN <small>(volgens PostNL: gesloten)</small></div></div>'
+)
 
 BON = ('<div class="bon{extra}"><div class="l">🎁</div><div class="m"><b>CADEAUBON</b><span>van Sinterklaas</span>'
        '<small>Geldig voor: 1 cadeau</small></div></div>')
@@ -49,7 +57,10 @@ def render():
     elif step == "video":
         st.markdown('<div class="title">🎅 Een boodschap van Sinterklaas</div>', unsafe_allow_html=True)
         if os.path.exists(VIDEO):
-            st.video(VIDEO)
+            try:
+                st.video(VIDEO, autoplay=True)  # start vanzelf (geluid aan) als de browser dat toestaat
+            except TypeError:  # oudere Streamlit zonder autoplay
+                st.video(VIDEO)
         else:
             st.warning("Zet je filmpje als 'sint.mp4' in dezelfde map als app.py.")
         st.button("Verder", key="to_postnl", on_click=_set, args=("postnl",))
@@ -57,14 +68,17 @@ def render():
     elif step == "postnl":
         st.markdown('<div class="title">We hebben echt ons best gedaan 📦</div>', unsafe_allow_html=True)
         st.markdown('<div class="sub">Helaas PostNL wat minder.</div>', unsafe_allow_html=True)
+        st.markdown(DOSSIER, unsafe_allow_html=True)
         cols = st.columns(2)
         for i, (n, cap) in enumerate(POSTNL):
             files = glob.glob(os.path.join(BASE, "postnl", f"post_nl_{n}.*"))
             with cols[i % 2]:
+                st.markdown(f'<div class="ev"><span class="tag">BEWIJSSTUK {n}</span></div>', unsafe_allow_html=True)
                 if files:
-                    st.image(files[0], caption=cap)
+                    st.image(files[0])
                 else:
                     st.warning(f"Zet post_nl_{n} in de map 'postnl'.")
+                st.markdown(f'<div class="evcap">{cap}</div>', unsafe_allow_html=True)
         st.button("Verder", key="to_pick", on_click=_set, args=("pick",))
 
     else:

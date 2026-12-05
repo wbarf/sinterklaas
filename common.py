@@ -67,6 +67,19 @@ div[class*="st-key-to_end"] .stButton > button p {font-size:1.9rem !important;}
 @keyframes slam{from{transform:scale(4) rotate(-12deg);opacity:0}}
 div[class*="st-key-claim"] .stButton > button {height:80px !important; animation:puls 1.4s ease-in-out infinite;}
 div[class*="st-key-claim"] .stButton > button p {font-size:1.9rem !important;}
+/* dossier + bewijsstukken */
+.dos{position:relative;background:#f1e3c3;color:#3b2a14;font-family:"Courier New",monospace;border-radius:6px;padding:20px 22px 14px;margin:8px 0 22px;
+ box-shadow:0 14px 34px rgba(0,0,0,.55);border-top:14px solid #d9bf86}
+.dos .dh{font-weight:800;font-size:1.15rem;margin-bottom:10px;padding-right:110px}
+.dos .dl{font-size:.98rem;margin:3px 0}
+.dos .dl small{color:#8a6a3a}
+.stamp{position:absolute;right:16px;top:18px;border:4px solid #c1121f;color:#c1121f;font:900 1.9rem "Courier New",monospace;padding:2px 14px;border-radius:6px;
+ transform:rotate(-12deg);letter-spacing:3px;animation:stamp .5s cubic-bezier(.2,2,.4,1) .4s both;opacity:.92}
+@keyframes stamp{from{transform:rotate(-12deg) scale(3);opacity:0}}
+.ev{margin:6px 0 4px}
+.ev .tag{display:inline-block;background:#ffd93d;color:#222;font:800 .85rem "Courier New",monospace;padding:3px 10px;border-radius:3px;transform:rotate(-2deg);box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.evcap{color:#fff;font-size:.92rem;margin:6px 0 18px;line-height:1.35}
+[data-testid="stImage"] img{border:6px solid #fff;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
 /* popup donker */
 div[role="dialog"] {background:linear-gradient(#3a0a14,#2b0610) !important;}
 div[role="dialog"] h2, div[role="dialog"] p {color:#fff;}
